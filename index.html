@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passaporte Italiano - Aula 43</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fcfcfc;
+      color: #333;
+      line-height: 1.7;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Lora', serif;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      padding: 15px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #008C45 0%, #F4F5F0 50%, #CD212A 100%);
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    h2 {
+      color: #005a2c; /* Verde escuro */
+      border-bottom: 2px solid #CD212A; /* Vermelho */
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #b21b22; /* Vermelho escuro */
+    }
+    code {
+      background: #eef8f2;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.95em;
+      border: 1px solid #d0e8d9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 1em;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #008C45; /* Verde */
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background-color: #f8f8f8;
+    }
+    /* Estilo atualizado para o botão de áudio */
+    .audio-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.3em;
+      color: #CD212A;
+      transition: transform 0.2s;
+      padding: 0;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .audio-btn:hover {
+        transform: scale(1.2);
+    }
+    .nota-gramatical, .nota-dica, .bloco-cultural {
+      background: #fdfbeA;
+      border-left: 5px solid #008C45; /* Verde */
+      padding: 15px 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .nota-dica { border-left-color: #CD212A; background: #fff0f1; }
+    .bloco-cultural { border-left-color: #005a2c; background: #eef8f2; }
+    .secao-exercicios {
+      background-color: #f4f9ff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+      border: 1px solid #d1e3ff;
+    }
+    .exercise-list li { margin-bottom: 15px; }
+    .pronuncia-guia {
+        font-style: italic;
+        color: #555;
+    }
+    .ipa {
+        font-family: 'Courier New', Courier, monospace;
+        color: #444;
+    }
+    .gabarito-section {
+        background-color: #fff8e1;
+        border: 1px solid #ffecb3;
+        padding: 20px;
+        margin-top: 40px;
+        border-radius: 8px;
+    }
+  </style>
+  <script>
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        // Cancela qualquer áudio anterior
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'it-IT'; // Define o idioma para Italiano
+        utterance.rate = 0.9; // Velocidade um pouco mais natural (opcional)
+
+        // Tenta encontrar uma voz italiana específica (opcional, mas melhora a qualidade se disponível)
+        const voices = window.speechSynthesis.getVoices();
+        const italianVoice = voices.find(voice => voice.lang.includes('it'));
+        if (italianVoice) {
+            utterance.voice = italianVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Desculpe, seu navegador não suporta a reprodução automática de áudio.");
+      }
+    }
+    
+    // Carrega as vozes assim que estiverem disponíveis (correção para alguns navegadores)
+    window.speechSynthesis.onvoiceschanged = function() {
+        window.speechSynthesis.getVoices();
+    };
+  </script>
+</head>
+<body>
+
+<h1>📘 Aula 43: Lendo um Romance Italiano 🇮🇹<br>(Leggere un Romanzo Italiano)</h1>
+
+<!-- Introdução -->
+<h2>1. Introdução</h2>
+<p><em>Benvenuto/a!</em> A literatura é uma porta de entrada para a alma de uma cultura. Na aula de hoje, vamos explorar o mundo dos romances italianos. Para analisar personagens, discutir hipóteses e expressar sentimentos sobre eventos passados, precisamos de ferramentas gramaticais ainda mais sofisticadas. Vamos dominar o <strong>Congiuntivo Imperfetto</strong> e o <strong>Congiuntivo Trapassato</strong>. Estes são os tempos verbais que alimentam o período hipotético da irrealidade, permitindo-nos explorar o "e se...?". Dominar estas estruturas é o que realmente separa um falante avançado, capaz de articular pensamentos complexos e abstratos. <em>Credevo che fossi pronto/a per questa sfida!</em> (Eu acreditava que você estivesse pronto/a para este desafio!)</p>
+
+<!-- Vocabulário -->
+<h2>2. Vocabulário-chave: Literatura e Análise</h2>
+<table>
+  <tr>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+  </tr>
+  <tr>
+    <td><strong>Il romanzo</strong> <button class="audio-btn" onclick="playAudio('Il romanzo')">🔊</button></td>
+    <td>O romance<br><span class="ipa">/il roˈman.dzo/</span><br><span class="pronuncia-guia">(Il ro-MÁN-dzo)</span></td>
+    <td><strong>L'ambientazione</strong> <button class="audio-btn" onclick="playAudio('L\'ambientazione')">🔊</button></td>
+    <td>O cenário<br><span class="ipa">/lam.bjen.tatˈtsjo.ne/</span><br><span class="pronuncia-guia">(Lam-bien-ta-TSIÔ-ne)</span></td>
+  </tr>
+  <tr>
+    <td><strong>Il racconto</strong> <button class="audio-btn" onclick="playAudio('Il racconto')">🔊</button></td>
+    <td>O conto<br><span class="ipa">/il rakˈkon.to/</span><br><span class="pronuncia-guia">(Il rak-CÔN-to)</span></td>
+    <td><strong>Il colpo di scena</strong> <button class="audio-btn" onclick="playAudio('Il colpo di scena')">🔊</button></td>
+    <td>A reviravolta<br><span class="ipa">/il ˈkol.po di ˈʃɛ.na/</span><br><span class="pronuncia-guia">(Il CÓL-po di SHÊ-na)</span></td>
+  </tr>
+  <tr>
+    <td><strong>La poesia</strong> <button class="audio-btn" onclick="playAudio('La poesia')">🔊</button></td>
+    <td>A poesia<br><span class="ipa">/la po.eˈzi.a/</span><br><span class="pronuncia-guia">(La po-e-ZÍ-a)</span></td>
+    <td><strong>Il lettore</strong> <button class="audio-btn" onclick="playAudio('Il lettore')">🔊</button></td>
+    <td>O leitor<br><span class="ipa">/il letˈto.re/</span><br><span class="pronuncia-guia">(Il let-TÔ-re)</span></td>
+  </tr>
+    <tr>
+    <td><strong>Il capitolo</strong> <button class="audio-btn" onclick="playAudio('Il capitolo')">🔊</button></td>
+    <td>O capítulo<br><span class="ipa">/il kaˈpi.to.lo/</span><br><span class="pronuncia-guia">(Il ca-PÍ-to-lo)</span></td>
+    <td><strong>Il capolavoro</strong> <button class="audio-btn" onclick="playAudio('Il capolavoro')">🔊</button></td>
+    <td>A obra-prima<br><span class="ipa">/il ka.po.laˈvo.ro/</span><br><span class="pronuncia-guia">(Il ca-po-la-VÔ-ro)</span></td>
+  </tr>
+  <tr>
+    <td><strong>La trama</strong> <button class="audio-btn" onclick="playAudio('La trama')">🔊</button></td>
+    <td>O enredo<br><span class="ipa">/la ˈtra.ma/</span><br><span class="pronuncia-guia">(La TRÁ-ma)</span></td>
+    <td><strong>La citazione</strong> <button class="audio-btn" onclick="playAudio('La citazione')">🔊</button></td>
+    <td>A citação<br><span class="ipa">/la tʃi.tatˈtsjo.ne/</span><br><span class="pronuncia-guia">(La tchi-ta-TSIÔ-ne)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Il personaggio</strong> <button class="audio-btn" onclick="playAudio('Il personaggio')">🔊</button></td>
+    <td>O personagem<br><span class="ipa">/il per.soˈnad.dʒo/</span><br><span class="pronuncia-guia">(Il per-so-NÁ-djo)</span></td>
+    <td><strong>Analizzare</strong> <button class="audio-btn" onclick="playAudio('Analizzare')">🔊</button></td>
+    <td>Analisar<br><span class="ipa">/a.na.lidˈdza.re/</span><br><span class="pronuncia-guia">(A-na-li-DZÁ-re)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Il narratore</strong> <button class="audio-btn" onclick="playAudio('Il narratore')">🔊</button></td>
+    <td>O narrador<br><span class="ipa">/il nar.raˈto.re/</span><br><span class="pronuncia-guia">(Il nar-ra-TÔ-re)</span></td>
+    <td><strong>Interpretare</strong> <button class="audio-btn" onclick="playAudio('Interpretare')">🔊</button></td>
+    <td>Interpretar<br><span class="ipa">/in.ter.preˈta.re/</span><br><span class="pronuncia-guia">(In-ter-pre-TÁ-re)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Lo stile</strong> <button class="audio-btn" onclick="playAudio('Lo stile')">🔊</button></td>
+    <td>O estilo<br><span class="ipa">/lo ˈsti.le/</span><br><span class="pronuncia-guia">(Lo STÍ-le)</span></td>
+    <td><strong>Coinvolgente</strong> <button class="audio-btn" onclick="playAudio('Coinvolgente')">🔊</button></td>
+    <td>Envolvente<br><span class="ipa">/ko.in.vɔlˈdʒɛn.te/</span><br><span class="pronuncia-guia">(Co-in-vol-DJÊN-te)</span></td>
+  </tr>
+    <tr>
+    <td><strong>Il significato</strong> <button class="audio-btn" onclick="playAudio('Il significato')">🔊</button></td>
+    <td>O significado<br><span class="ipa">/il siɲ.ɲi.fiˈka.to/</span><br><span class="pronuncia-guia">(Il si-nhi-fi-CÁ-to)</span></td>
+    <td><strong>Profondo/a</strong> <button class="audio-btn" onclick="playAudio('Profondo')">🔊</button></td>
+    <td>Profundo/a<br><span class="ipa">/proˈfon.do/</span><br><span class="pronuncia-guia">(Pro-FÔN-do)</span></td>
+  </tr>
+    <tr>
+    <td><strong>La metafora</strong> <button class="audio-btn" onclick="playAudio('La metafora')">🔊</button></td>
+    <td>A metáfora<br><span class="ipa">/la meˈta.fo.ra/</span><br><span class="pronuncia-guia">(La me-TÁ-fo-ra)</span></td>
+    <td><strong>Commovente</strong> <button class="audio-btn" onclick="playAudio('Commovente')">🔊</button></td>
+    <td>Comovente<br><span class="ipa">/kom.moˈvɛn.te/</span><br><span class="pronuncia-guia">(Com-mo-VÊN-te)</span></td>
+  </tr>
+</table>
+
+<!-- Gramática Essencial -->
+<h2>3. Gramática Essencial</h2>
+<div class="nota-gramatical">
+  <h4>💡 Il Congiuntivo Imperfetto</h4>
+  <p>O Congiuntivo Imperfetto é usado para expressar dúvida, desejo, opinião ou hipótese sobre uma ação <strong>contemporânea ou futura a um momento no passado</strong>. É o tempo principal da condição no período hipotético do tipo 2.</p>
+  <h4>Formação Regular</h4>
+  <p>A formação é muito regular. Remova a terminação <strong>-re</strong> do infinitivo e adicione as desinências abaixo. Todas as conjugações (-are, -ere, -ire) se comportam da mesma forma.</p>
+   <table>
+    <tr><th>Pessoa</th><th>Desinência</th><th>PARLARE</th><th>LEGGERE</th><th>DORMIRE</th></tr>
+    <tr><td>(che) io</td><td><strong>-ssi</strong></td><td>parla<strong>ssi</strong></td><td>legge<strong>ssi</strong></td><td>dormi<strong>ssi</strong></td></tr>
+    <tr><td>(che) tu</td><td><strong>-ssi</strong></td><td>parla<strong>ssi</strong></td><td>legge<strong>ssi</strong></td><td>dormi<strong>ssi</strong></td></tr>
+    <tr><td>(che) lui/lei</td><td><strong>-sse</strong></td><td>parla<strong>sse</strong></td><td>legge<strong>sse</strong></td><td>dormi<strong>sse</strong></td></tr>
+    <tr><td>(che) noi</td><td><strong>-ssimo</strong></td><td>parla<strong>ssimo</strong></td><td>legge<strong>ssimo</strong></td><td>dormi<strong>ssimo</strong></td></tr>
+    <tr><td>(che) voi</td><td><strong>-ste</strong></td><td>parla<strong>ste</strong></td><td>legge<strong>ste</strong></td><td>dormi<strong>ste</strong></td></tr>
+    <tr><td>(che) loro</td><td><strong>-ssero</strong></td><td>parla<strong>ssero</strong></td><td>legge<strong>ssero</strong></td><td>dormi<strong>ssero</strong></td></tr>
+  </table>
+  <p><strong>Verbos Irregulares:</strong> Os mais importantes são <strong>essere (fossi)</strong>, <strong>dare (dessi)</strong>, <strong>stare (stessi)</strong>, <strong>fare (facessi)</strong>, <strong>dire (dicessi)</strong> e <strong>bere (bevessi)</strong>.</p>
+</div>
+
+<div class="nota-gramatical">
+    <h4>💡 Il Congiuntivo Trapassato</h4>
+    <p>O Congiuntivo Trapassato descreve uma ação subjetiva (dúvida, opinião, etc.) que é <strong>anterior a outra ação no passado</strong>. É o "passado do passado" do subjuntivo e é usado na condição do período hipotético do tipo 3.</p>
+    <p><strong>Fórmula: [ Auxiliar ESSERE ou AVERE no Congiuntivo Imperfetto ] + [ Particípio Passado ]</strong></p>
+    <table>
+        <tr><th>Pessoa</th><th>AVERE</th><th>ESSERE</th></tr>
+        <tr><td>(che) io</td><td><strong>avessi</strong></td><td><strong>fossi</strong></td></tr>
+        <tr><td>(che) tu</td><td><strong>avessi</strong></td><td><strong>fossi</strong></td></tr>
+        <tr><td>(che) lui/lei</td><td><strong>avesse</strong></td><td><strong>fosse</strong></td></tr>
+        <tr><td>(che) noi</td><td><strong>avessimo</strong></td><td><strong>fossimo</strong></td></tr>
+        <tr><td>(che) voi</td><td><strong>aveste</strong></td><td><strong>foste</strong></td></tr>
+        <tr><td>(che) loro</td><td><strong>avessero</strong></td><td><strong>fossero</strong></td></tr>
+    </table>
+    
+    <h4>Uso Combinado nos Tempos Narrativos</h4>
+    <ul>
+        <li><strong>Contemporaneidade no Passado:</strong> Credevo che lui <strong>fosse</strong> un bravo scrittore. <button class="audio-btn" onclick="playAudio('Credevo che lui fosse un bravo scrittore.')">🔊</button> (Eu acreditava [no passado] que ele era [no mesmo momento do passado] um bom escritor.)</li>
+        <li><strong>Anterioridade no Passado:</strong> Credevo che lui <strong>avesse scritto</strong> un capolavoro. <button class="audio-btn" onclick="playAudio('Credevo che lui avesse scritto un capolavoro.')">🔊</button> (Eu acreditava [no passado] que ele tinha escrito [antes] uma obra-prima.)</li>
+    </ul>
+</div>
+
+<!-- Frases Essenciais -->
+<h2>4. Frases Essenciais para o Dia a Dia</h2>
+<table>
+    <tr><th>Italiano + Áudio</th><th>Pronúncia (IPA / Simplificada)</th><th>Tradução</th></tr>
+    <tr><td>1. Se leggessi più libri, useresti un vocabolario più ricco. <button class="audio-btn" onclick="playAudio('Se leggessi più libri, useresti un vocabolario più ricco.')">🔊</button></td><td><span class="ipa">/se ledˈdʒes.si ˈpju ˈli.bri u.zeˈre.sti un vo.ka.boˈla.rjo ˈpju ˈrik.ko/</span><br><span class="pronuncia-guia">(Se le-DJÉS-si piú LÍ-bri, u-ze-RÉS-ti un vo-ca-bo-LÁ-rio piú RÍK-co)</span></td><td>Se você lesse mais livros, usaria um vocabulário mais rico.</td></tr>
+    <tr><td>2. Pensavo che il protagonista fosse più coraggioso. <button class="audio-btn" onclick="playAudio('Pensavo che il protagonista fosse più coraggioso.')">🔊</button></td><td><span class="ipa">/penˈsa.vo ke il pro.ta.ɡoˈni.sta ˈfos.se ˈpju ko.radˈdʒo.zo/</span><br><span class="pronuncia-guia">(Pen-SÁ-vo ke il pro-ta-go-NÍS-ta FÓS-se piú co-ra-DJÔ-zo)</span></td><td>Eu pensava que o protagonista fosse mais corajoso.</td></tr>
+    <tr><td>3. Speravo che il finale fosse diverso. <button class="audio-btn" onclick="playAudio('Speravo che il finale fosse diverso.')">🔊</button></td><td><span class="ipa">/speˈra.vo ke il fiˈna.le ˈfos.se diˈvɛr.so/</span><br><span class="pronuncia-guia">(Spe-RÁ-vo ke il fi-NÁ-le FÓS-se di-VÉR-so)</span></td><td>Eu esperava que o final fosse diferente.</td></tr>
+    <tr><td>4. Se avessi saputo che la trama era così triste, non l'avrei letto. <button class="audio-btn" onclick="playAudio('Se avessi saputo che la trama era così triste, non l\'avrei letto.')">🔊</button></td><td><span class="ipa">/se aˈves.si saˈpu.to ke la ˈtra.ma ˈɛ.ra koˈsi ˈtri.ste non laˈvrɛi ˈlɛt.to/</span><br><span class="pronuncia-guia">(Se a-VÉS-si sa-PÚ-to ke la TRÁ-ma É-ra co-ZÍ TRÍS-te, non la-VRÉI LÉT-to)</span></td><td>Se eu soubesse que o enredo era tão triste, não o teria lido.</td></tr>
+    <tr><td>5. Credevo che tu avessi già finito il libro. <button class="audio-btn" onclick="playAudio('Credevo che tu avessi già finito il libro.')">🔊</button></td><td><span class="ipa">/kreˈde.vo ke tu aˈves.si ˈdʒa fiˈni.to il ˈli.bro/</span><br><span class="pronuncia-guia">(Cre-DÊ-vo ke tu a-VÉS-si djá fi-NÍ-to il LÍ-bro)</span></td><td>Eu acreditava que você já tivesse terminado o livro.</td></tr>
+    <tr><td>6. Se l'autore avesse scritto un altro capitolo, saremmo stati più contenti. <button class="audio-btn" onclick="playAudio('Se l\'autore avesse scritto un altro capitolo, saremmo stati più contenti.')">🔊</button></td><td><span class="ipa">/se lauˈto.re aˈves.se ˈskrit.to uˈnal.tro kaˈpi.to.lo saˈrɛm.mo ˈsta.ti ˈpju konˈtɛn.ti/</span><br><span class="pronuncia-guia">(Se lau-TÔ-re a-VÉS-se SCRÍT-to u-NÁL-tro ca-PÍ-to-lo, sa-RÊM-mo STÁ-ti piú con-TÊN-ti)</span></td><td>Se o autor tivesse escrito outro capítulo, teríamos ficado mais contentes.</td></tr>
+    <tr><td>7. Mi piacerebbe che tu leggessi questa poesia. <button class="audio-btn" onclick="playAudio('Mi piacerebbe che tu leggessi questa poesia.')">🔊</button></td><td><span class="ipa">/mi pja.tʃeˈrɛb.be ke tu ledˈdʒes.si ˈkwe.sta po.eˈzi.a/</span><br><span class="pronuncia-guia">(Mi pia-tche-RÉB-be ke tu le-DJÉS-si QUÊS-ta po-e-ZÍ-a)</span></td><td>Eu gostaria que você lesse esta poesia.</td></tr>
+    <tr><td>8. Non pensavo che un libro potesse essere così coinvolgente. <button class="audio-btn" onclick="playAudio('Non pensavo che un libro potesse essere così coinvolgente.')">🔊</button></td><td><span class="ipa">/non penˈsa.vo ke un ˈli.bro poˈtes.se ˈɛs.se.re koˈsi ko.in.vɔlˈdʒɛn.te/</span><br><span class="pronuncia-guia">(Non pen-SÁ-vo ke un LÍ-bro po-TÉS-se ÉS-se-re co-ZÍ co-in-vol-DJÊN-te)</span></td><td>Eu não pensava que um livro pudesse ser tão envolvente.</td></tr>
+    <tr><td>9. Se avessi più tempo libero, passerei le giornate in biblioteca. <button class="audio-btn" onclick="playAudio('Se avessi più tempo libero, passerei le giornate in biblioteca.')">🔊</button></td><td><span class="ipa">/se aˈves.si ˈpju ˈtɛm.po ˈli.be.ro pas.seˈrɛi le dʒorˈna.te in bi.bljoˈtɛ.ka/</span><br><span class="pronuncia-guia">(Se a-VÉS-si piú TÊM-po LÍ-be-ro, pas-se-RÉI le djor-NÁ-te in bi-blio-TÉ-ca)</span></td><td>Se eu tivesse mais tempo livre, passaria os dias na biblioteca.</td></tr>
+    <tr><td>10. Se non mi avessi consigliato questo romanzo, non lo avrei mai scoperto. <button class="audio-btn" onclick="playAudio('Se non mi avessi consigliato questo romanzo, non lo avrei mai scoperto.')">🔊</button></td><td><span class="ipa">/se nom mi aˈves.si kon.siʎˈʎa.to ˈkwe.sto roˈman.dzo non lo aˈvrɛi ˈmai skoˈpɛr.to/</span><br><span class="pronuncia-guia">(Se nom mi a-VÉS-si con-si-LHIÁ-to QUÊS-to ro-MÁN-dzo, non lo a-VRÉI mái sco-PÉR-to)</span></td><td>Se você não tivesse me recomendado este romance, eu nunca o teria descoberto.</td></tr>
+    <tr><td>11. Era necessario che il personaggio facesse quella scelta. <button class="audio-btn" onclick="playAudio('Era necessario che il personaggio facesse quella scelta.')">🔊</button></td><td><span class="ipa">/ˈɛ.ra ne.tʃesˈsa.rjo ke il per.soˈnad.dʒo faˈtʃes.se ˈkwel.la ˈʃel.ta/</span><br><span class="pronuncia-guia">(É-ra ne-tches-SÁ-rio ke il per-so-NÁ-djo fa-TCHÊS-se QUÉL-la SHÉL-ta)</span></td><td>Era necessário que o personagem fizesse aquela escolha.</td></tr>
+    <tr><td>12. Dubitavo che la trama fosse così complessa. <button class="audio-btn" onclick="playAudio('Dubitavo che la trama fosse così complessa.')">🔊</button></td><td><span class="ipa">/du.biˈta.vo ke la ˈtra.ma ˈfos.se koˈsi komˈplɛs.sa/</span><br><span class="pronuncia-guia">(Du-bi-TÁ-vo ke la TRÁ-ma FÓS-se co-ZÍ com-PLÉS-sa)</span></td><td>Eu duvidava que o enredo fosse tão complexo.</td></tr>
+    <tr><td>13. Se il libro fosse stato più corto, lo avresti finito prima. <button class="audio-btn" onclick="playAudio('Se il libro fosse stato più corto, lo avresti finito prima.')">🔊</button></td><td><span class="ipa">/se il ˈli.bro ˈfos.se ˈsta.to ˈpju ˈkor.to lo aˈvrɛ.sti fiˈni.to ˈpri.ma/</span><br><span class="pronuncia-guia">(Se il LÍ-bro FÓS-se STÁ-to piú CÓR-to, lo a-VRÉS-ti fi-NÍ-to PRÍ-ma)</span></td><td>Se o livro tivesse sido mais curto, você o teria terminado antes.</td></tr>
+    <tr><td>14. Era come se conoscessi già i personaggi. <button class="audio-btn" onclick="playAudio('Era come se conoscessi già i personaggi.')">🔊</button></td><td><span class="ipa">/ˈɛ.ra ˈko.me se ko.noʃˈʃes.si ˈdʒa i per.soˈnad.dʒi/</span><br><span class="pronuncia-guia">(É-ra CÔ-me se co-no-SHÉS-si djá i per-so-NÁ-dji)</span></td><td>Era como se eu já conhecesse os personagens.</td></tr>
+    <tr><td>15. Nonostante avesse poco tempo, leggeva ogni sera. <button class="audio-btn" onclick="playAudio('Nonostante avesse poco tempo, leggeva ogni sera.')">🔊</button></td><td><span class="ipa">/no.noˈstan.te aˈves.se ˈpɔ.ko ˈtɛm.po ledˈdʒe.va ˈoɲ.ɲi ˈse.ra/</span><br><span class="pronuncia-guia">(No-nos-TÁN-te a-VÉS-se PÓ-co TÊM-po, le-DJÊ-va Ô-nhi SÊ-ra)</span></td><td>Apesar de ter pouco tempo, ele/ela lia toda noite.</td></tr>
+    <tr><td>16. Che cosa avresti scritto se fossi stato tu l'autore? <button class="audio-btn" onclick="playAudio('Che cosa avresti scritto se fossi stato tu l\'autore?')">🔊</button></td><td><span class="ipa">/ke ˈkɔ.za aˈvrɛ.sti ˈskrit.to se ˈfos.si ˈsta.to tu lauˈto.re/</span><br><span class="pronuncia-guia">(Ke CÓ-za a-VRÉS-ti SCRÍT-to se FÓS-si STÁ-to tu lau-TÔ-re?)</span></td><td>O que você teria escrito se tivesse sido você o autor?</td></tr>
+    <tr><td>17. Mi hanno regalato un libro che avevo già letto. Peccato! <button class="audio-btn" onclick="playAudio('Mi hanno regalato un libro che avevo già letto. Peccato!')">🔊</button></td><td><span class="ipa">/mi ˈan.no re.ɡaˈla.to un ˈli.bro ke aˈve.vo ˈdʒa ˈlɛt.to pekˈka.to/</span><br><span class="pronuncia-guia">(Mi ÁN-no re-ga-LÁ-to un LÍ-bro ke a-VÊ-vo djá LÉT-to. Pek-KÁ-to!)</span></td><td>Me deram de presente um livro que eu já tinha lido. Que pena!</td></tr>
+    <tr><td>18. Se quel giorno non fossi entrato in quella libreria, non avrei mai scoperto questo capolavoro. <button class="audio-btn" onclick="playAudio('Se quel giorno non fossi entrato in quella libreria, non avrei mai scoperto questo capolavoro.')">🔊</button></td><td><span class="ipa">/se kwel ˈdʒor.no non ˈfos.si enˈtra.to in ˈkwel.la li.breˈri.a non aˈvrɛi ˈmai skoˈpɛr.to ˈkwe.sto ka.po.laˈvo.ro/</span><br><span class="pronuncia-guia">(Se quél DJÓR-no non FÓS-si en-TRÁ-to in QUÉL-la li-bre-RÍ-a, non a-VRÉI mái sco-PÉR-to QUÊS-to ca-po-la-VÔ-ro)</span></td><td>Se naquele dia eu não tivesse entrado naquela livraria, nunca teria descoberto esta obra-prima.</td></tr>
+    <tr><td>19. Era l'unica persona che capisse veramente la poesia. <button class="audio-btn" onclick="playAudio('Era l\'unica persona che capisse veramente la poesia.')">🔊</button></td><td><span class="ipa">/ˈɛ.ra ˈlu.ni.ka perˈso.na ke kaˈpis.se ve.raˈmen.te la po.eˈzi.a/</span><br><span class="pronuncia-guia">(É-ra LÚ-ni-ca per-SÔ-na ke ca-PÍS-se ve-ra-MÊN-te la po-e-ZÍ-a)</span></td><td>Era a única pessoa que entendia de verdade a poesia.</td></tr>
+    <tr><td>20. Se il protagonista avesse fatto una scelta diversa, la storia sarebbe finita meglio. <button class="audio-btn" onclick="playAudio('Se il protagonista avesse fatto una scelta diversa, la storia sarebbe finita meglio.')">🔊</button></td><td><span class="ipa">/se il pro.ta.ɡoˈni.sta aˈves.se ˈfat.to ˈu.na ˈʃel.ta diˈvɛr.sa la ˈstɔ.rja saˈrɛb.be fiˈni.ta ˈmɛʎ.ʎo/</span><br><span class="pronuncia-guia">(Se il pro-ta-go-NÍS-ta a-VÉS-se FÁT-to Ú-na SHÉL-ta di-VÉR-sa, la STÓ-ria sa-RÉB-be fi-NÍ-ta MÉ-lho)</span></td><td>Se o protagonista tivesse feito uma escolha diferente, a história teria terminado melhor.</td></tr>
+    <tr><td>21. Non credevo che un libro potesse farmi piangere. <button class="audio-btn" onclick="playAudio('Non credevo che un libro potesse farmi piangere.')">🔊</button></td><td><span class="ipa">/non kreˈde.vo ke un ˈli.bro poˈtes.se ˈfar.mi ˈpjan.dʒe.re/</span><br><span class="pronuncia-guia">(Non cre-DÊ-vo ke um LÍ-bro po-TÉS-se FÁR-mi PIÁN-dje-re)</span></td><td>Eu não acreditava que um livro pudesse me fazer chorar.</td></tr>
+    <tr><td>22. Se avessi saputo che era così commovente, mi sarei preparato. <button class="audio-btn" onclick="playAudio('Se avessi saputo che era così commovente, mi sarei preparato.')">🔊</button></td><td><span class="ipa">/se aˈves.si saˈpu.to ke ˈɛ.ra koˈsi kom.moˈvɛn.te mi saˈrɛi pre.paˈra.to/</span><br><span class="pronuncia-guia">(Se a-VÉS-si sa-PÚ-to ke É-ra co-ZÍ com-mo-VÊN-te, mi sa-RÉI pre-pa-RÁ-to)</span></td><td>Se eu soubesse que era tão comovente, teria me preparado.</td></tr>
+    <tr><td>23. Volevo un libro che fosse leggero e divertente. <button class="audio-btn" onclick="playAudio('Volevo un libro che fosse leggero e divertente.')">🔊</button></td><td><span class="ipa">/voˈle.vo un ˈli.bro ke ˈfos.se ledˈdʒɛ.ro e di.verˈtɛn.te/</span><br><span class="pronuncia-guia">(Vo-LÊ-vo un LÍ-bro ke FÓS-se le-DJÉ-ro e di-ver-TÊN-te)</span></td><td>Eu queria um livro que fosse leve e divertido.</td></tr>
+    <tr><td>24. Ma la libraia mi ha dato un dramma! <button class="audio-btn" onclick="playAudio('Ma la libraia mi ha dato un dramma!')">🔊</button></td><td><span class="ipa">/ma la liˈbra.ja mi a ˈda.to un ˈdram.ma/</span><br><span class="pronuncia-guia">(Ma la li-BRÁ-ia mi á DÁ-to un DRÁM-ma!)</span></td><td>Mas a livreira me deu um drama!</td></tr>
+    <tr><td>25. Preferirei che tu mi dessi un altro consiglio di lettura. <button class="audio-btn" onclick="playAudio('Preferirei che tu mi dessi un altro consiglio di lettura.')">🔊</button></td><td><span class="ipa">/pre.fe.riˈrɛi ke tu mi ˈdes.si uˈnal.tro konˈsiʎ.ʎo di letˈtu.ra/</span><br><span class="pronuncia-guia">(Pre-fe-ri-RÉI ke tu mi DÉS-si u-NÁL-tro con-SÍ-lho di let-TÚ-ra)</span></td><td>Eu preferiria que você me desse outro conselho de leitura.</td></tr>
+    <tr><td>26. Bisognava che qualcuno dicesse la verità al protagonista. <button class="audio-btn" onclick="playAudio('Bisognava che qualcuno dicesse la verità al protagonista.')">🔊</button></td><td><span class="ipa">/bi.zoɲˈɲa.va ke kwalˈku.no diˈtʃes.se la ve.riˈta al pro.ta.ɡoˈni.sta/</span><br><span class="pronuncia-guia">(Bi-zo-NHÁ-va ke qual-CÚ-no di-TCHÊS-se la ve-ri-TÁ al pro-ta-go-NÍS-ta)</span></td><td>Era preciso que alguém dissesse a verdade ao protagonista.</td></tr>
+    <tr><td>27. Se l'avesse saputo prima, avrebbe evitato tanti problemi. <button class="audio-btn" onclick="playAudio('Se l\'avesse saputo prima, avrebbe evitato tanti problemi.')">🔊</button></td><td><span class="ipa">/se laˈves.se saˈpu.to ˈpri.ma aˈvrɛb.be e.viˈta.to ˈtan.ti proˈblɛ.mi/</span><br><span class="pronuncia-guia">(Se la-VÉS-se sa-PÚ-to PRÍ-ma, a-VRÉB-be e-vi-TÁ-to TÁN-ti pro-BLÉ-mi)</span></td><td>Se ele soubesse antes, teria evitado tantos problemas.</td></tr>
+    <tr><td>28. Era il miglior libro che avessi mai letto. <button class="audio-btn" onclick="playAudio('Era il miglior libro che avessi mai letto.')">🔊</button></td><td><span class="ipa">/ˈɛ.ra il miʎˈʎor ˈli.bro ke aˈves.si ˈmai ˈlɛt.to/</span><br><span class="pronuncia-guia">(É-ra il mi-LHÓR LÍ-bro ke a-VÉS-si mái LÉT-to)</span></td><td>Era o melhor livro que eu já tinha lido.</td></tr>
+    <tr><td>29. Sembrava che la storia non finisse mai. <button class="audio-btn" onclick="playAudio('Sembrava che la storia non finisse mai.')">🔊</button></td><td><span class="ipa">/semˈbra.va ke la ˈstɔ.rja non fiˈnis.se ˈmai/</span><br><span class="pronuncia-guia">(Sem-BRÁ-va ke la STÓ-ria non fi-NÍS-se mái)</span></td><td>Parecia que a história nunca terminava.</td></tr>
+    <tr><td>30. Se potessi scrivere un libro, di cosa parlerebbe? <button class="audio-btn" onclick="playAudio('Se potessi scrivere un libro, di cosa parlerebbe?')">🔊</button></td><td><span class="ipa">/se poˈtes.si ˈskri.ve.re un ˈli.bro di ˈkɔ.za par.leˈrɛb.be/</span><br><span class="pronuncia-guia">(Se po-TÉS-si SCRÍ-ve-re un LÍ-bro, di CÓ-za par-le-RÉB-be?)</span></td><td>Se você pudesse escrever um livro, sobre o que ele falaria?</td></tr>
+    <tr><td>31. Parlerebbe di un'avventura in un paese lontano. <button class="audio-btn" onclick="playAudio('Parlerebbe di un\'avventura in un paese lontano.')">🔊</button></td><td><span class="ipa">/par.leˈrɛb.be di u.nav.venˈtu.ra in um paˈe.ze lonˈta.no/</span><br><span class="pronuncia-guia">(Par-le-RÉB-be di u-nav-ven-TÚ-ra in um pa-Ê-ze lon-TÁ-no)</span></td><td>Falaria sobre uma aventura em um país distante.</td></tr>
+    <tr><td>32. Vorrei che tu mi prestassi quel romanzo di cui mi hai parlato. <button class="audio-btn" onclick="playAudio('Vorrei che tu mi prestassi quel romanzo di cui mi hai parlato.')">🔊</button></td><td><span class="ipa">/vorˈrɛi ke tu mi preˈstas.si kwel roˈman.dzo di kui mi ˈai parˈla.to/</span><br><span class="pronuncia-guia">(Vor-RÉI ke tu mi pres-TÁS-si quél ro-MÁN-dzo di cúi mi ái par-LÁ-to)</span></td><td>Eu gostaria que você me emprestasse aquele romance do qual me falou.</td></tr>
+    <tr><td>33. Se me lo avessi chiesto prima, te lo avrei già portato. <button class="audio-btn" onclick="playAudio('Se me lo avessi chiesto prima, te lo avrei già portato.')">🔊</button></td><td><span class="ipa">/se me lo aˈves.si ˈkjɛ.sto ˈpri.ma te lo aˈvrɛi ˈdʒa porˈta.to/</span><br><span class="pronuncia-guia">(Se me lo a-VÉS-si QUIÊS-to PRÍ-ma, te lo a-VRÉI djá por-TÁ-to)</span></td><td>Se você tivesse me pedido antes, eu já o teria trazido para você.</td></tr>
+    <tr><td>34. Era importante che il lettore capisse il significato nascosto. <button class="audio-btn" onclick="playAudio('Era importante che il lettore capisse il significato nascosto.')">🔊</button></td><td><span class="ipa">/ˈɛ.ra im.porˈtan.te ke il letˈto.re kaˈpis.se il siɲ.ɲi.fiˈka.to naˈsko.sto/</span><br><span class="pronuncia-guia">(É-ra im-por-TÁN-te ke il let-TÔ-re ca-PÍS-se il si-nhi-fi-CÁ-to nas-CÔS-to)</span></td><td>Era importante que o leitor entendesse o significado oculto.</td></tr>
+    <tr><td>35. Nonostante il libro fosse lunghissimo, l'ho finito in tre giorni. <button class="audio-btn" onclick="playAudio('Nonostante il libro fosse lunghissimo, l\'ho finito in tre giorni.')">🔊</button></td><td><span class="ipa">/no.noˈstan.te il ˈli.bro ˈfos.se luŋˈɡis.si.mo lɔ fiˈni.to in tre ˈdʒor.ni/</span><br><span class="pronuncia-guia">(No-nos-TÁN-te il LÍ-bro FÓS-se lun-GUÍS-si-mo, ló fi-NÍ-to in tré DJÓR-ni)</span></td><td>Apesar de o livro ser longuíssimo, o terminei em três dias.</td></tr>
+    <tr><td>36. Pensavo che avessero già fatto un film da questo libro. <button class="audio-btn" onclick="playAudio('Pensavo che avessero già fatto un film da questo libro.')">🔊</button></td><td><span class="ipa">/penˈsa.vo ke aˈves.se.ro ˈdʒa ˈfat.to um ˈfilm da ˈkwe.sto ˈli.bro/</span><br><span class="pronuncia-guia">(Pen-SÁ-vo ke a-VÉS-se-ro djá FÁT-to um film da QUÊS-to LÍ-bro)</span></td><td>Eu pensava que eles já tivessem feito um filme deste livro.</td></tr>
+    <tr><td>37. Mi hanno detto che lo faranno l'anno prossimo. <button class="audio-btn" onclick="playAudio('Mi hanno detto che lo faranno l\'anno prossimo.')">🔊</button></td><td><span class="ipa">/mi ˈan.no ˈdet.to ke lo faˈran.no ˈlan.no ˈprɔs.si.mo/</span><br><span class="pronuncia-guia">(Mi ÁN-no DÉT-to ke lo fa-RÁN-no LÁN-no PRÓS-si-mo)</span></td><td>Me disseram que o farão no próximo ano.</td></tr>
+    <tr><td>38. Se tu fossi un personaggio di un romanzo, chi saresti? <button class="audio-btn" onclick="playAudio('Se tu fossi un personaggio di un romanzo, chi saresti?')">🔊</button></td><td><span class="ipa">/se tu ˈfos.si um per.soˈnad.dʒo di un roˈman.dzo ki saˈre.sti/</span><br><span class="pronuncia-guia">(Se tu FÓS-si um per-so-NÁ-djo di um ro-MÁN-dzo, qui sa-RÉS-ti?)</span></td><td>Se você fosse um personagem de um romance, quem você seria?</td></tr>
+    <tr><td>39. Sarei sicuramente un eroe che vive una grande avventura. <button class="audio-btn" onclick="playAudio('Sarei sicuramente un eroe che vive una grande avventura.')">🔊</button></td><td><span class="ipa">/saˈrɛi si.ku.raˈmen.te un eˈrɔ.e ke ˈvi.ve ˈu.na ˈɡran.de av.venˈtu.ra/</span><br><span class="pronuncia-guia">(Sa-RÉI si-cu-ra-MÊN-te un e-RÓ-e ke VÍ-ve Ú-na GRÁN-de av-ven-TÚ-ra)</span></td><td>Eu certamente seria um herói que vive uma grande aventura.</td></tr>
+    <tr><td>40. Era il libro più profondo che avessi letto fino a quel momento. <button class="audio-btn" onclick="playAudio('Era il libro più profondo che avessi letto fino a quel momento.')">🔊</button></td><td><span class="ipa">/ˈɛ.ra il ˈli.bro ˈpju proˈfon.do ke aˈves.si ˈlɛt.to ˈfi.no a kwel moˈmen.to/</span><br><span class="pronuncia-guia">(É-ra il LÍ-bro piú pro-FÔN-do ke a-VÉS-si LÉT-to FÍ-no a quél mo-MÊN-to)</span></td><td>Era o livro mais profundo que eu tinha lido até aquele momento.</td></tr>
+</table>
+
+<!-- Texto para Análise -->
+<h2>5. Texto para Análise: Il Piacere della Lettura</h2>
+<p><strong>Leitura em Italiano:</strong></p>
+<p>
+L'altro giorno ho finito di leggere un romanzo meraviglioso. Se non lo avessi letto, avrei perso una grande occasione per riflettere sulla vita. All'inizio pensavo che la trama fosse un po' lenta e dubitavo che mi sarebbe piaciuto. Se il mio migliore amico non me lo avesse consigliato così tanto, probabilmente lo avrei abbandonato dopo le prime cinquanta pagine. Ma sono contento di aver continuato. Era come se l'autore parlasse direttamente a me. Se avessi più tempo, rileggerei subito i miei capitoli preferiti. Vorrei che tutti potessero provare la stessa emozione. Credo che, se un libro ti entra nel cuore, è come se un nuovo personaggio si aggiungesse alla tua vita.
+</p>
+<p><strong>Pergunta:</strong> O que teria acontecido se o amigo do narrador não tivesse recomendado o livro?</p>
+<ol type="A">
+  <li>Il narratore avrebbe finito il libro ancora più velocemente.</li>
+  <li>Il narratore lo avrebbe probabilmente abbandonato dopo le prime pagine.</li>
+  <li>Il narratore lo avrebbe consigliato a un'altra persona.</li>
+</ol>
+
+<!-- Exercícios -->
+<h2>6. Exercícios de Fixação 📝</h2>
+<div class="secao-exercicios">
+  <h4>Exercícios</h4>
+  <ol class="exercise-list">
+    <li>Complete a frase com o Congiuntivo Imperfetto: "Speravo che tu (venire) _________."</li>
+    <li>Complete a frase com o Congiuntivo Trapassato: "Pensavo che voi (partire) _________ già."</li>
+    <li>Escolha a forma correta: "Se io (sarei / fossi) ricco, viaggerei di più."</li>
+    <li>Traduza para o italiano: "Se eu soubesse, eu teria te ligado."</li>
+    <li>Complete a frase: "Era il miglior film che (io - vedere) _________."</li>
+    <li>Escolha a forma correta: "Non credevo che (era / fosse) possibile."</li>
+    <li>Traduza para o italiano: "Eu queria que você me ajudasse."</li>
+    <li>Complete a frase: "Se tu mi (ascoltare) _________, non avresti fatto quell'errore."</li>
+    <li>Escolha a forma correta: "Magari (potrei / potessi) tornare indietro!"</li>
+    <li>Traduza para o italiano: "Parecia que ele não tinha dormido."</li>
+  </ol>
+</div>
+
+<!-- Pronúncia -->
+<h2>8. Pronúncia e Repetição 🔉</h2>
+<div class="nota-dica">
+  <h4>Dica de Pronúncia: As Consoantes `T` vs `TT`</h4>
+  <p>A diferença entre a consoante simples e a dupla é uma das chaves da pronúncia italiana. Vamos focar no `T` e `TT`.</p>
+  <ul>
+    <li><strong>T (Simples):</strong> O som é "dental", produzido com a ponta da língua tocando a parte de trás dos dentes superiores. É um som rápido e leve.
+      <ul>
+        <li>Ex: fa<strong>t</strong>o (FÁ-to - destino), no<strong>t</strong>a (NÓ-ta - nota).</li>
+      </ul>
+    </li>
+    <li><strong>TT (Duplo):</strong> A língua pressiona os dentes com mais força e segura a posição por um instante a mais antes de soltar o ar. A vogal anterior se torna mais curta e o som de 't' mais longo.
+      <ul>
+        <li>Ex: fa<strong>tt</strong>o (FÁT-to - feito), no<strong>tt</strong>e (NÓT-te - noite), le<strong>tt</strong>ore (let-TÔ-re - leitor).</li>
+      </ul>
+    </li>
+  </ul>
+   <p>Pratique dizer `fato` e `fatto` em sequência para sentir como o ritmo e a ênfase mudam completamente.</p>
+</div>
+
+<!-- Expressões culturais -->
+<h2>9. Expressões Culturais 🇮🇹</h2>
+<div class="bloco-cultural">
+  <h4>Italo Calvino e la Leggerezza</h4>
+  <p>Italo Calvino (1923-1985) é um dos escritores italianos mais importantes do século XX, famoso mundialmente por romances como "Il barone rampante" e "Le città invisibili". Em suas "Lezioni Americane", uma série de palestras que ele preparou para a Universidade de Harvard, Calvino identificou seis valores que ele acreditava serem essenciais para a literatura do novo milênio. O primeiro e talvez o mais famoso é a "Leggerezza" (Leveza). Para Calvino, leveza não significa superficialidade, mas sim a habilidade de tratar de temas profundos com precisão, inteligência e sem peso excessivo. É a capacidade de "planar sobre as coisas de cima, não ter o peso do coração". Explorar a obra de Calvino é uma excelente maneira de entrar em contato com o melhor da literatura italiana contemporânea.</p>
+</div>
+
+<!-- Resumo -->
+<h2>10. Resumo da Aula 📑</h2>
+<ul>
+  <li>O <strong>Congiuntivo Imperfetto</strong> expressa dúvida, desejo ou opinião sobre uma ação contemporânea ou futura a um momento no passado. É a condição do período hipotético do tipo 2.</li>
+  <li>O <strong>Congiuntivo Trapassato</strong> expressa subjetividade sobre uma ação anterior a outra no passado. É a condição do período hipotético do tipo 3.</li>
+  <li>A combinação destes tempos com o Condizionale é fundamental para construir narrativas e frases hipotéticas complexas.</li>
+</ul>
+
+<!-- Desafio -->
+<h2>11. Desafio da Aula 🚀</h2>
+<p>Pense em um livro que você leu. Escreva 3 frases sobre ele. Na primeira, expresse uma opinião que você tinha antes de ler (usando `pensavo che + congiuntivo imperfetto`). Na segunda, diga o que você teria feito se uma condição no passado fosse diferente (usando o período hipotético do tipo 3). Na terceira, diga o que você faria se pudesse falar com o autor (usando o período hipotético do tipo 2). Ex: <em>"Prima di leggerlo, pensavo che fosse un libro per bambini. Se non lo avessi letto, avrei perso una grande storia. Se potessi parlare con l'autore, gli farei i miei complimenti."</em>. <em>Buona scrittura!</em> (Boa escrita!)</p>
+
+<!-- Gabarito -->
+<h2>12. Gabarito 📝</h2>
+<div class="gabarito-section">
+  <h4>Seção 5: Texto para Análise</h4>
+  <p>Resposta correta: <strong>B</strong> (Il narratore lo avrebbe probabilmente abbandonato dopo le prime pagine.)</p>
+  <h4>Seção 6: Exercícios de Fixação</h4>
+  <ol>
+    <li>venissi</li>
+    <li>foste già partiti/e</li>
+    <li>fossi</li>
+    <li>Se lo avessi saputo, ti avrei chiamato.</li>
+    <li>avessi mai visto</li>
+    <li>fosse</li>
+    <li>Vorrei che tu mi aiutassi.</li>
+    <li>mi avessi ascoltato</li>
+    <li>potessi</li>
+    <li>Sembrava che non avesse dormito.</li>
+  </ol>
+</div>
+
+</body>
+</html>
